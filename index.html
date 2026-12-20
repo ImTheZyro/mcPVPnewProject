@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090611">
+  <title>mdPVP | The Home of Java PvP</title>
+
+  <style>
+    :root {
+      --bg: #090611;
+      --card: #130d20;
+      --purple: #922cff;
+      --violet: #c084fc;
+      --text: #ffffff;
+      --muted: #aaa1b7;
+      --border: rgba(180, 110, 255, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Tahoma, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button { font: inherit; cursor: pointer; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 6, 17, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: white;
+    }
+
+    .logo span { color: var(--violet); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      color: #d3cadf;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--violet); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 19px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #1a1128;
+      color: white;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--violet);
+      box-shadow: 0 0 22px rgba(146, 44, 255, .25);
+    }
+
+    .btn.primary {
+      background: linear-gradient(110deg, #7922d6, #a855f7);
+      border-color: transparent;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    .menu-btn { display: none; }
+
+    .hero {
+      min-height: 550px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(128, 35, 223, .27), transparent 42%),
+        radial-gradient(ellipse at 20% 85%, rgba(90, 25, 160, .17), transparent 42%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .14;
+      background-image:
+        linear-gradient(rgba(190,130,255,.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(190,130,255,.15) 1px, transparent 1px);
+      background-size: 45px 45px;
+      mask-image: linear-gradient(to right, transparent, black);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      color: var(--violet);
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 78px);
+      line-height: 1.05;
+      margin: 19px 0;
+      letter-spacing: -3px;
+    }
+
+    h1 span {
+      color: var(--violet);
+      text-shadow: 0 0 35px rgba(168,85,247,.5);
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: #c0b5ce;
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    section { padding: 82px 0; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 5vw, 38px);
+      margin-bottom: 8px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 19px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #191126, #100b19);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 23px;
+      transition: .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(192,132,252,.65);
+      box-shadow: 0 12px 35px rgba(90,25,160,.16);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6320a8, #bd72ff);
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 0 20px rgba(146,44,255,.2);
+    }
+
+    .card h3 { font-size: 19px; }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .demo {
+      display: inline-block;
+      margin-top: 10px;
+      border: 1px solid rgba(192,132,252,.35);
+      color: #d7b5ff;
+      background: rgba(146,44,255,.1);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 5px;
+      letter-spacing: .8px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 15px;
+      margin-top: 15px;
+      border-top: 1px solid var(--border);
+      color: #c6bbd2;
+      font-size: 13px;
+    }
+
+    .leaderboard { max-width: 850px; margin: auto; }
+
+    .leader {
+      display: grid;
+      grid-template-columns: 48px 1fr 120px 100px;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 19px;
+      margin-bottom: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: .2s;
+    }
+
+    .leader:hover {
+      transform: translateX(4px);
+      border-color: var(--violet);
+    }
+
+    .leader.first {
+      border-color: #b45cff;
+      box-shadow: 0 0 24px rgba(146,44,255,.2);
+      background: linear-gradient(100deg, #29103e, #130d20);
+    }
+
+    .position {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--violet);
+      text-align: center;
+    }
+
+    .leader-player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .small-avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #52218a, #a855f7);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .points { text-align: end; font-weight: 800; }
+
+    .tier-guide {
+      text-align: center;
+      margin-top: 27px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tier-guide span {
+      display: inline-block;
+      margin: 5px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .clip-art {
+      height: 155px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      margin-bottom: 17px;
+      background:
+        linear-gradient(135deg, rgba(146,44,255,.6), transparent),
+        repeating-linear-gradient(45deg, #211232 0 12px, #160d23 12px 24px);
+      font-size: 45px;
+    }
+
+    .play {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(9,6,17,.75);
+      border: 1px solid #c084fc;
+    }
+
+    .clan-logo {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      margin-bottom: 17px;
+      font-size: 25px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #6320a8, #21102f);
+      border: 1px solid #a855f7;
+      box-shadow: 0 0 20px rgba(146,44,255,.2);
+    }
+
+    .center-action { text-align: center; margin-top: 30px; }
+
+    .footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .footer .logo { margin-bottom: 9px; }
+
+    [dir="rtl"] body { font-family: Tahoma, Arial, sans-serif; }
+
+    [dir="rtl"] .leader { text-align: right; }
+    [dir="rtl"] .points { text-align: left; }
+    [dir="rtl"] .leader:hover { transform: translateX(-4px); }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 22px;
+        background: #100b19;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+      }
+
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { min-height: 490px; }
+      section { padding: 60px 0; }
+      .leader {
+        grid-template-columns: 35px 1fr auto;
+        gap: 9px;
+        padding: 12px;
+      }
+      .leader .mode { display: none; }
+      .leader-player { font-size: 13px; }
+      .points { font-size: 12px; }
+      .nav-actions .login { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="#home">md<span>PVP</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-en="Home" data-fa="خانه">Home</a>
+        <a href="#players" data-en="Players" data-fa="بازیکنان">Players</a>
+        <a href="#rankings" data-en="Rankings" data-fa="رنکینگ">Rankings</a>
+        <a href="#clips" data-en="Clips" data-fa="کلیپ‌ها">Clips</a>
+        <a href="#clans" data-en="Clans" data-fa="کلن‌ها">Clans</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn login" onclick="comingSoon()" data-en="Log In" data-fa="ورود">Log In</button>
+        <button class="btn primary" onclick="comingSoon()" data-en="Sign Up" data-fa="ثبت‌نام">Sign Up</button>
+        <button class="lang-btn" onclick="toggleLanguage()">FA / EN</button>
+        <button class="lang-btn menu-btn" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">MINECRAFT JAVA COMMUNITY</div>
+          <h1>THE HOME OF<br><span>JAVA PVP</span></h1>
+          <p data-en="Join the ultimate Minecraft Java PvP community. Discover players, showcase your skills and build your legacy."
+             data-fa="به جامعه رقابتی ماینکرفت جاوا بپیوند. بازیکنان را پیدا کن، مهارتت را نشان بده و برای خودت افتخار بساز.">
+            Join the ultimate Minecraft Java PvP community. Discover players, showcase your skills and build your legacy.
+          </p>
+          <div class="hero-buttons">
+            <a href="#players" class="btn primary" data-en="Explore Players" data-fa="مشاهده بازیکنان">Explore Players</a>
+            <a href="#rankings" class="btn" data-en="View Rankings" data-fa="مشاهده رنکینگ">View Rankings</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="players">
+      <div class="container">
+        <div class="section-heading">
+          <h2 data-en="FEATURED PLAYERS" data-fa="بازیکنان برتر">FEATURED PLAYERS</h2>
+          <p data-en="Meet some demo members of the mdPVP community."
+             data-fa="با چند بازیکن نمونه از جامعه mdPVP آشنا شو.">
+            Meet some demo members of the mdPVP community.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="player-top">
+              <div class="avatar">N</div>
+              <div><h3>NotRyzen</h3><div class="muted">Sword PvP</div></div>
+            </div>
+            <div class="stats"><span>2850 points</span><span>Master</span></div>
+            <span class="demo">DEMO / UNVERIFIED</span>
+          </article>
+
+          <article class="card">
+            <div class="player-top">
+              <div class="avatar">C</div>
+              <div><h3>Celestial</h3><div class="muted">Crystal PvP</div></div>
+            </div>
+            <div class="stats"><span>2640 points</span><span>Diamond</span></div>
+            <span class="demo">DEMO / UNVERIFIED</span>
+          </article>
+
+          <article class="card">
+            <div class="player-top">
+              <div class="avatar">A</div>
+              <div><h3>AxolotlPvP</h3><div class="muted">Axe PvP</div></div>
+            </div>
+            <div class="stats"><span>2480 points</span><span>Diamond</span></div>
+            <span class="demo">DEMO / UNVERIFIED</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rankings">
+      <div class="container">
+        <div class="section-heading">
+          <h2 data-en="TOP RANKED PLAYERS" data-fa="بازیکنان برتر رنکینگ">TOP RANKED PLAYERS</h2>
+          <p data-en="The best fighters in the Minecraft Java PvP community."
+             data-fa="بهترین مبارزان جامعه Minecraft Java PvP.">
+            The best fighters in the Minecraft Java PvP community.
+          </p>
+        </div>
+
+        <div class="leaderboard">
+          <div class="leader first">
+            <div class="position">#1</div>
+            <div class="leader-player"><div class="small-avatar">N</div>NotRyzen <span class="demo">DEMO</span></div>
+            <div class="mode muted">Sword PvP · Legend</div>
+            <div class="points">2850 pts</div>
+          </div>
+
+          <div class="leader">
+            <div class="position">#2</div>
+            <div class="leader-player"><div class="small-avatar">C</div>Celestial <span class="demo">DEMO</span></div>
+            <div class="mode muted">Crystal PvP · Master</div>
+            <div class="points">2640 pts</div>
+          </div>
+
+          <div class="leader">
+            <div class="position">#3</div>
+            <div class="leader-player"><div class="small-avatar">A</div>AxolotlPvP <span class="demo">DEMO</span></div>
+            <div class="mode muted">Axe PvP · Diamond</div>
+            <div class="points">2480 pts</div>
+          </div>
+
+          <div class="leader">
+            <div class="position">#4</div>
+            <div class="leader-player"><div class="small-avatar">V</div>VoidRunner <span class="demo">DEMO</span></div>
+            <div class="mode muted">UHC · Gold</div>
+            <div class="points">2210 pts</div>
+          </div>
+
+          <div class="leader">
+            <div class="position">#5</div>
+            <div class="leader-player"><div class="small-avatar">P</div>PhantomX <span class="demo">DEMO</span></div>
+            <div class="mode muted">Pot PvP · Silver</div>
+            <div class="points">1950 pts</div>
+          </div>
+        </div>
+
+        <div class="tier-guide">
+          <span>Bronze</span><span>Silver</span><span>Gold</span>
+          <span>Diamond</span><span>Master</span><span>Legend</span>
+          <p style="margin-top:12px">All rankings and scores are DEMO / UNVERIFIED.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="clips">
+      <div class="container">
+        <div class="section-heading">
+          <h2 data-en="LATEST PvP CLIPS" data-fa="جدیدترین کلیپ‌های PvP">LATEST PvP CLIPS</h2>
+          <p data-en="Epic fights. Insane combos. Unforgettable moments."
+             data-fa="نبردهای حماسی، کمبوهای خفن و لحظه‌های فراموش‌نشدنی.">
+            Epic fights. Insane combos. Unforgettable moments.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="clip-art"><div class="play">▶</div></div>
+            <h3>INSANE SWORD COMBO</h3>
+            <p class="muted">NotRyzen · Sword PvP</p>
+            <div class="stats"><span>0:24 · DEMO</span><span>1.2K views · DEMO</span></div>
+            <span class="demo">DEMO · NO VIDEO</span>
+          </article>
+
+          <article class="card">
+            <div class="clip-art"><div class="play">▶</div></div>
+            <h3>PERFECT CRYSTAL TIMING</h3>
+            <p class="muted">Celestial · Crystal PvP</p>
+            <div class="stats"><span>0:31 · DEMO</span><span>980 views · DEMO</span></div>
+            <span class="demo">DEMO · NO VIDEO</span>
+          </article>
+
+          <article class="card">
+            <div class="clip-art"><div class="play">▶</div></div>
+            <h3>AXE CLUTCH MOMENT</h3>
+            <p class="muted">AxolotlPvP · Axe PvP</p>
+            <div class="stats"><span>0:18 · DEMO</span><span>750 views · DEMO</span></div>
+            <span class="demo">DEMO · NO VIDEO</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="clans">
+      <div class="container">
+        <div class="section-heading">
+          <h2 data-en="TOP PVP CLANS" data-fa="کلن‌های برتر PvP">TOP PVP CLANS</h2>
+          <p data-en="Find your team. Build your legacy."
+             data-fa="تیمت را پیدا کن و افتخارت را بساز.">
+            Find your team. Build your legacy.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="clan-logo">V</div>
+            <h3>VOID <span class="muted">[VOID]</span></h3>
+            <p class="muted">Sword PvP · 12 members</p>
+            <p style="margin-top:12px;color:#c7bad6">A demo team focused on sword combat.</p>
+            <div class="stats"><span>Gold Tier</span><span>DEMO</span></div>
+            <button class="btn" style="margin-top:17px" onclick="comingSoon()">View Clan</button>
+          </article>
+
+          <article class="card">
+            <div class="clan-logo">E</div>
+            <h3>ECLIPSE <span class="muted">[ECL]</span></h3>
+            <p class="muted">Crystal PvP · 18 members</p>
+            <p style="margin-top:12px;color:#c7bad6">A demo team built around crystal PvP.</p>
+            <div class="stats"><span>Diamond Tier</span><span>DEMO</span></div>
+            <button class="btn" style="margin-top:17px" onclick="comingSoon()">View Clan</button>
+          </article>
+
+          <article class="card">
+            <div class="clan-logo">P</div>
+            <h3>PHANTOM <span class="muted">[PHNT]</span></h3>
+            <p class="muted">Axe PvP · 9 members</p>
+            <p style="margin-top:12px;color:#c7bad6">A demo team specializing in axe combat.</p>
+            <div class="stats"><span>Silver Tier</span><span>DEMO</span></div>
+            <button class="btn" style="margin-top:17px" onclick="comingSoon()">View Clan</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="logo">md<span>PVP</span></div>
+      <p data-en="The home of Minecraft Java PvP."
+         data-fa="خانه جامعه Minecraft Java PvP.">
+        The home of Minecraft Java PvP.
+      </p>
+      <p style="margin-top:12px">© 2026 mdPVP · Demo website</p>
+    </div>
+  </footer>
+
+  <script>
+    let language = "en";
+
+    function toggleLanguage() {
+      language = language === "en" ? "fa" : "en";
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-en][data-fa]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + language);
+      });
+    }
+
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+
+    function comingSoon() {
+      alert(language === "fa"
+        ? "این قابلیت هنوز راه‌اندازی نشده است."
+        : "This feature is not available yet.");
+    }
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>
