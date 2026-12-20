@@ -1,145 +1,392 @@
+
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Player Profile | mdPVP</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090611;color:white;font-family:Arial,Tahoma,sans-serif;line-height:1.6}
-.container{width:min(1000px,92%);margin:auto}
-a{color:inherit;text-decoration:none}
-button{cursor:pointer;font:inherit}
-nav{border-bottom:1px solid #39234e;background:#100b19}
-.nav{height:75px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:27px;font-weight:900}
-.logo span{color:#bd75ff}
-.btn{padding:10px 16px;border:1px solid #7132a9;background:#1a1027;color:white;border-radius:8px}
-.btn:hover{background:#7626bf}
-.hero{padding:65px 0 35px;background:radial-gradient(ellipse at 50% 0%,#42156a66,transparent 65%)}
-.profile{text-align:center;background:#140e20;border:1px solid #563078;border-radius:18px;padding:35px 20px;box-shadow:0 0 35px #8528d522}
-.avatar{width:105px;height:105px;margin:0 auto 15px;border-radius:20px;display:grid;place-items:center;font-size:43px;font-weight:900;background:linear-gradient(135deg,#6823a8,#c084fc);box-shadow:0 0 30px #922cff55}
-h1{font-size:34px}
-.muted{color:#aaa0b8}
-.demo{display:inline-block;margin:12px 0;padding:5px 10px;color:#dab8ff;border:1px solid #7540a0;border-radius:6px;font-size:11px;font-weight:bold}
-.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:15px}
-.tag{background:#211431;border:1px solid #553477;border-radius:7px;padding:6px 12px;font-size:13px}
-section{padding:32px 0}
-h2{font-size:24px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:#140e20;border:1px solid #39234e;border-radius:13px;padding:20px}
-.value{font-size:27px;color:#c084fc;font-weight:900}
-.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.mode{padding:16px 8px;text-align:center;background:#140e20;border:1px solid #39234e;border-radius:10px}
-.mode strong{display:block;color:#c084fc}
-.note{padding:18px;background:#140e20;border:1px solid #39234e;border-radius:12px;color:#c4b8d0}
-footer{padding:25px;text-align:center;border-top:1px solid #39234e;color:#988ca5}
-[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}
-@media(max-width:650px){
- .grid{grid-template-columns:1fr}
- .modes{grid-template-columns:repeat(2,1fr)}
- h1{font-size:27px}
- .hero{padding-top:35px}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #09070f;
+  color: #f5f0ff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: #100c19;
+  border-bottom: 1px solid #392052;
+}
+
+.logo {
+  color: #bd62ff;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-actions a,
+.header-actions button {
+  color: white;
+  text-decoration: none;
+  background: #21152f;
+  border: 1px solid #60328a;
+  border-radius: 9px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+main {
+  width: min(1100px, 92%);
+  margin: 35px auto;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) 1fr;
+  gap: 25px;
+}
+
+.panel {
+  background: #15101f;
+  border: 1px solid #352047;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 0 25px #6f20a014;
+}
+
+.viewer {
+  text-align: center;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: auto;
+  touch-action: pan-y;
+}
+
+#skinStatus {
+  color: #bca9ce;
+  font-size: 13px;
+  min-height: 20px;
+}
+
+.player-name {
+  font-size: 34px;
+  margin: 8px 0;
+  color: #d79aff;
+}
+
+.tag {
+  display: inline-block;
+  background: #42215d;
+  color: #e6c6ff;
+  border-radius: 20px;
+  padding: 7px 13px;
+  margin: 5px 3px;
+  font-size: 13px;
+}
+
+.muted {
+  color: #a99bb8;
+  line-height: 1.8;
+}
+
+.section-title {
+  color: #d18aff;
+  margin-top: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.stat {
+  background: #21172d;
+  border: 1px solid #39264e;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: #d58cff;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.extra {
+  margin-top: 22px;
+}
+
+.mode-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.mode {
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: #241a30;
+  border: 1px solid #422957;
+}
+
+.demo {
+  color: #c9a9dc;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.chat-box {
+  margin-top: 25px;
+}
+
+.chat-box textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  background: #0e0a15;
+  color: white;
+  border: 1px solid #49315c;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.chat-box button {
+  background: #49305f;
+  color: #c9c0d0;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 18px;
+  margin-top: 10px;
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+footer {
+  text-align: center;
+  color: #82738f;
+  padding: 30px 10px;
+}
+
+@media (max-width: 720px) {
+  .profile { grid-template-columns: 1fr; }
+  header { padding: 16px 4%; }
+  .player-name { font-size: 28px; }
 }
 </style>
 </head>
+
 <body>
 
-<nav>
- <div class="container nav">
-  <a class="logo" href="./index.html">md<span>PVP</span></a>
-  <div>
-   <button class="btn" onclick="toggleLanguage()">FA / EN</button>
-   <a class="btn" href="./index.html" data-en="Home" data-fa="خانه">Home</a>
-  </div>
- </div>
-</nav>
+<header>
+  <a class="logo" href="index.html">mdPVP</a>
 
-<header class="hero">
- <div class="container">
-  <div class="profile">
-   <div class="avatar">N</div>
-   <h1>NotRyzen</h1>
-   <p class="muted" data-en="Minecraft Java PvP Player"
-      data-fa="بازیکن Minecraft Java PvP">Minecraft Java PvP Player</p>
-   <span class="demo">DEMO / UNVERIFIED</span>
-   <div class="tags">
-    <span class="tag">LEGEND</span>
-    <span class="tag">SWORD PvP</span>
-    <span class="tag">Java Edition</span>
-   </div>
+  <div class="header-actions">
+    <a href="index.html" data-fa="خانه" data-en="Home">خانه</a>
+    <button id="languageButton" type="button">EN</button>
   </div>
- </div>
 </header>
 
-<main class="container">
+<main>
 
- <section>
-  <h2 data-en="PLAYER STATISTICS" data-fa="آمار بازیکن">PLAYER STATISTICS</h2>
-  <div class="grid">
-   <div class="card">
-    <p class="muted" data-en="Total Points" data-fa="امتیاز کل">Total Points</p>
-    <div class="value">2850</div>
-   </div>
-   <div class="card">
-    <p class="muted" data-en="Player Tier" data-fa="سطح بازیکن">Player Tier</p>
-    <div class="value">Legend</div>
-   </div>
-   <div class="card">
-    <p class="muted" data-en="Main Mode" data-fa="مود اصلی">Main Mode</p>
-    <div class="value">Sword PvP</div>
-   </div>
-  </div>
-  <p class="demo">ALL STATISTICS ARE DEMO / UNVERIFIED</p>
- </section>
+  <div class="profile">
 
- <section>
-  <h2 data-en="PVP GAME MODES" data-fa="مودهای PvP">PVP GAME MODES</h2>
-  <div class="modes">
-   <div class="mode"><strong>⚔</strong>Sword</div>
-   <div class="mode"><strong>🪓</strong>Axe</div>
-   <div class="mode"><strong>💎</strong>Crystal</div>
-   <div class="mode"><strong>🛡</strong>UHC</div>
-   <div class="mode"><strong>⚗</strong>Pot</div>
-  </div>
- </section>
+    <section class="panel viewer">
+      <h2 class="section-title" data-fa="اسکین بازیکن" data-en="Player Skin">اسکین بازیکن</h2>
 
- <section>
-  <h2 data-en="LATEST CLIPS" data-fa="آخرین کلیپ‌ها">LATEST CLIPS</h2>
-  <div class="card">
-   <h3>INSANE SWORD COMBO</h3>
-   <p class="muted">Sword PvP · Demo placeholder</p>
-   <span class="demo">NO VIDEO AVAILABLE</span>
-  </div>
- </section>
+      <canvas id="skinCanvas"></canvas>
 
- <section>
-  <div class="note">
-   <strong data-en="Demo Profile" data-fa="پروفایل نمایشی">Demo Profile</strong>
-   <p data-en="This is a fictional example profile. Its player identity and statistics have not been verified."
-      data-fa="این یک پروفایل نمونه و خیالی است. هویت بازیکن و آمار آن تأیید نشده است.">
-    This is a fictional example profile. Its player identity and statistics have not been verified.
-   </p>
+      <p id="skinStatus">در حال بارگذاری اسکین...</p>
+      <p class="muted" data-fa="برای چرخاندن اسکین، آن را با ماوس یا انگشت حرکت بده." data-en="Drag with your mouse or finger to rotate the skin.">
+        برای چرخاندن اسکین، آن را با ماوس یا انگشت حرکت بده.
+      </p>
+    </section>
+
+    <section class="panel">
+
+      <span class="tag" data-fa="پروفایل نمونه" data-en="Demo Profile">پروفایل نمونه</span>
+
+      <h1 class="player-name">NotRyzen</h1>
+
+      <span class="tag">Legend</span>
+      <span class="tag">Sword PvP</span>
+
+      <p class="muted"
+         data-fa="بازیکن Minecraft و علاقه‌مند به رقابت‌های PvP."
+         data-en="Minecraft player who enjoys competitive PvP.">
+        بازیکن Minecraft و علاقه‌مند به رقابت‌های PvP.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>2850</strong>
+          <span data-fa="امتیاز" data-en="ELO Rating">امتیاز</span>
+        </div>
+
+        <div class="stat">
+          <strong>Top 10</strong>
+          <span data-fa="رتبه نمونه" data-en="Demo Rank">رتبه نمونه</span>
+        </div>
+
+        <div class="stat">
+          <strong>120</strong>
+          <span data-fa="برد نمونه" data-en="Demo Wins">برد نمونه</span>
+        </div>
+
+        <div class="stat">
+          <strong>85%</strong>
+          <span data-fa="نرخ برد نمونه" data-en="Demo Win Rate">نرخ برد نمونه</span>
+        </div>
+
+      </div>
+
+      <div class="extra">
+        <h3 class="section-title" data-fa="حالت‌های بازی" data-en="Game Modes">حالت‌های بازی</h3>
+
+        <div class="mode-list">
+          <span class="mode">Sword PvP</span>
+          <span class="mode">Crystal PvP</span>
+          <span class="mode">BedWars</span>
+          <span class="mode">UHC</span>
+        </div>
+      </div>
+
+      <div class="extra">
+        <h3 class="section-title" data-fa="کلیپ آخر" data-en="Latest Clip">کلیپ آخر</h3>
+        <p class="muted"
+           data-fa="هنوز کلیپی اضافه نشده است."
+           data-en="No clips have been added yet.">
+          هنوز کلیپی اضافه نشده است.
+        </p>
+      </div>
+
+      <p class="demo"
+         data-fa="اطلاعات این پروفایل نمونه است و هنوز تأیید نشده."
+         data-en="This is sample profile information and has not been verified.">
+        اطلاعات این پروفایل نمونه است و هنوز تأیید نشده.
+      </p>
+
+    </section>
   </div>
- </section>
+
+  <section class="panel chat-box">
+    <h2 class="section-title" data-fa="گفت‌وگوی عمومی" data-en="Public Chat">گفت‌وگوی عمومی</h2>
+
+    <p class="muted"
+       data-fa="این بخش فعلاً فقط پیش‌نمایش است. برای ارسال و ذخیره پیام‌ها باید سرویس جداگانه‌ای به سایت وصل شود."
+       data-en="This section is currently a preview. A separate service is needed to send and save messages.">
+      این بخش فعلاً فقط پیش‌نمایش است. برای ارسال و ذخیره پیام‌ها باید سرویس جداگانه‌ای به سایت وصل شود.
+    </p>
+
+    <textarea disabled
+      data-fa-placeholder="چت هنوز فعال نشده..."
+      data-en-placeholder="Chat is not active yet..."
+      placeholder="چت هنوز فعال نشده..."></textarea>
+
+    <button disabled data-fa="غیرفعال" data-en="Unavailable">غیرفعال</button>
+  </section>
 
 </main>
 
 <footer>
- <div class="logo">md<span>PVP</span></div>
- <p>© 2026 mdPVP · Demo Profile</p>
+  mdPVP © 2026
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js"></script>
+
 <script>
-let lang="en";
-function toggleLanguage(){
- lang=lang==="en"?"fa":"en";
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="fa"?"rtl":"ltr";
- document.querySelectorAll("[data-en][data-fa]").forEach(el=>{
-  el.textContent=el.getAttribute("data-"+lang);
- });
+// نام کاربری Minecraft را در این خط عوض کن:
+const playerMinecraftName = "NotRyzen";
+
+const statusText = document.getElementById("skinStatus");
+const canvas = document.getElementById("skinCanvas");
+
+try {
+  if (!window.skinview3d) {
+    throw new Error("Skin viewer library did not load");
+  }
+
+  const viewer = new skinview3d.SkinViewer({
+    canvas: canvas,
+    width: 340,
+    height: 420,
+    background: 0x15101f
+  });
+
+  viewer.controls.enableRotate = true;
+  viewer.controls.enableZoom = false;
+  viewer.controls.enablePan = false;
+  viewer.autoRotate = true;
+
+  const skinUrl =
+    "https://mc-heads.net/skin/" +
+    encodeURIComponent(playerMinecraftName);
+
+  viewer.loadSkin(skinUrl)
+    .then(() => {
+      statusText.textContent = "اسکین با موفقیت بارگذاری شد.";
+    })
+    .catch(() => {
+      statusText.textContent =
+        "اسکین پیدا نشد؛ نام کاربری Minecraft را بررسی کن.";
+    });
+
+} catch (error) {
+  statusText.textContent =
+    "نمایشگر اسکین بارگذاری نشد. صفحه را دوباره باز کن.";
 }
+
+// تغییر زبان فارسی و انگلیسی
+let currentLanguage = "fa";
+
+document.getElementById("languageButton").addEventListener("click", () => {
+  currentLanguage = currentLanguage === "fa" ? "en" : "fa";
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === "fa" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-fa][data-en]").forEach(element => {
+    element.textContent =
+      currentLanguage === "fa"
+        ? element.dataset.fa
+        : element.dataset.en;
+  });
+
+  document.querySelectorAll("[data-fa-placeholder][data-en-placeholder]").forEach(element => {
+    element.placeholder =
+      currentLanguage === "fa"
+        ? element.dataset.faPlaceholder
+        : element.dataset.enPlaceholder;
+  });
+
+  document.getElementById("languageButton").textContent =
+    currentLanguage === "fa" ? "EN" : "FA";
+});
 </script>
 
 </body>
