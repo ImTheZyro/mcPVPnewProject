@@ -1,0 +1,208 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Profile | mdPVP</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#09070f;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:25px;
+}
+.container{max-width:950px;margin:auto}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:30px;
+}
+.logo{font-size:30px;font-weight:bold;color:#d18aff}
+a{color:#c58be8;text-decoration:none}
+.card{
+ background:#15101f;
+ border:1px solid #49305f;
+ border-radius:18px;
+ padding:25px;
+ margin-bottom:20px;
+}
+.hero{
+ display:flex;
+ align-items:center;
+ gap:25px;
+ flex-wrap:wrap;
+}
+.skin{
+ width:150px;
+ height:190px;
+ object-fit:contain;
+ background:#21172d;
+ border-radius:15px;
+ padding:10px;
+}
+h1{margin:0 0 10px;color:#d18aff}
+.tag{
+ display:inline-block;
+ padding:7px 12px;
+ background:#7132a0;
+ border-radius:8px;
+ margin:5px 5px 5px 0;
+ font-size:13px;
+}
+.bio{color:#c5b5d1;line-height:1.6}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+.stat{
+ background:#21172d;
+ border-radius:12px;
+ padding:18px;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ font-size:25px;
+ color:#d18aff;
+ margin-bottom:7px;
+}
+.stat span{font-size:13px;color:#b9a6c8}
+button{
+ background:#923dcc;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{filter:brightness(1.15)}
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin:8px 0 15px;
+ background:#0d0914;
+ color:white;
+ border:1px solid #49305f;
+ border-radius:9px;
+}
+textarea{min-height:90px;resize:vertical}
+.hidden{display:none}
+.note{color:#aa9ab9;font-size:12px}
+@media(max-width:550px){
+ .stats{grid-template-columns:1fr}
+ .hero{justify-content:center;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">mdPVP</div>
+ <a href="index.html">← Back to Home</a>
+</header>
+
+<section class="card hero">
+ <img class="skin"
+ src="https://mc-heads.net/body/Notch/180"
+ alt="Minecraft player skin">
+
+ <div>
+  <h1 id="playerName">NotRyzen</h1>
+  <span class="tag">PRO PLAYER</span>
+  <span class="tag" id="clanTag">No Clan</span>
+  <p class="bio" id="playerBio">
+   Competitive Minecraft PvP player.
+  </p>
+  <button onclick="openEditor()">Edit Profile</button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>⚔️ PvP Statistics</h2>
+ <div class="stats">
+  <div class="stat">
+   <strong>245</strong>
+   <span>Wins</span>
+  </div>
+  <div class="stat">
+   <strong>87</strong>
+   <span>Losses</span>
+  </div>
+  <div class="stat">
+   <strong>332</strong>
+   <span>Matches</span>
+  </div>
+ </div>
+ <p class="note">Demo statistics — not connected to a game server.</p>
+</section>
+
+<section class="card hidden" id="editor">
+ <h2>✏️ Customize Profile</h2>
+
+ <label>Player Name</label>
+ <input id="editName" maxlength="24">
+
+ <label>Bio</label>
+ <textarea id="editBio" maxlength="180"></textarea>
+
+ <label>Clan</label>
+ <input id="editClan" maxlength="30">
+
+ <button onclick="saveProfile()">Save Changes</button>
+ <button onclick="closeEditor()" style="background:#49305f">Cancel</button>
+ <p class="note">
+ Changes are saved only in this browser for this demo.
+ </p>
+</section>
+
+</div>
+
+<script>
+const editor=document.getElementById("editor");
+
+function openEditor(){
+ document.getElementById("editName").value=
+ document.getElementById("playerName").textContent;
+
+ document.getElementById("editBio").value=
+ document.getElementById("playerBio").textContent;
+
+ document.getElementById("editClan").value=
+ document.getElementById("clanTag").textContent==="No Clan"
+ ? "" : document.getElementById("clanTag").textContent;
+
+ editor.classList.remove("hidden");
+}
+
+function closeEditor(){
+ editor.classList.add("hidden");
+}
+
+function saveProfile(){
+ const name=document.getElementById("editName").value.trim();
+ const bio=document.getElementById("editBio").value.trim();
+ const clan=document.getElementById("editClan").value.trim();
+
+ if(!name){
+  alert("Player name is required.");
+  return;
+ }
+
+ document.getElementById("playerName").textContent=name;
+ document.getElementById("playerBio").textContent=bio;
+ document.getElementById("clanTag").textContent=clan||"No Clan";
+
+ try{
+  localStorage.setItem("mdpvp-demo-profile",
+   JSON.stringify({name,bio,clan}));
+ }catch(error){
+  alert("Could not
