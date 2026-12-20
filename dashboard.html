@@ -1,0 +1,81 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Dashboard | mdPVP</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#09070f;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:25px;
+}
+.container{max-width:850px;margin:auto}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:30px;
+}
+.logo{font-size:30px;font-weight:bold;color:#d18aff}
+a{color:#c58be8;text-decoration:none}
+.card{
+ background:#15101f;
+ border:1px solid #49305f;
+ border-radius:18px;
+ padding:25px;
+ margin-bottom:20px;
+}
+h2{color:#d18aff}
+label{display:block;margin:15px 0 7px;color:#d8c6e8}
+input,textarea{
+ width:100%;
+ padding:13px;
+ background:#0d0914;
+ color:white;
+ border:1px solid #49305f;
+ border-radius:10px;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+ background:#923dcc;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+ margin-top:15px;
+}
+button:hover{filter:brightness(1.15)}
+.preview{
+ width:130px;
+ height:130px;
+ border-radius:50%;
+ object-fit:cover;
+ background:#21172d;
+ border:3px solid #a044dc;
+}
+.skin-preview{
+ width:150px;
+ height:190px;
+ object-fit:contain;
+ background:#21172d;
+ border-radius:12px;
+ margin-top:10px;
+}
+.note{color:#aa9ab9;font-size:12px;line-height:1.6}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">mdPVP</div>
+ <a href="index.html">
