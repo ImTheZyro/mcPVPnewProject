@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celestial | mdPVP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09070f;color:#f5f0ff;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;background:#100c19;border-bottom:1px solid #392052}
+.logo{color:#bd62ff;font-size:25px;font-weight:bold;text-decoration:none}
+header a,button{color:white;background:#21152f;border:1px solid #60328a;border-radius:9px;padding:10px 14px;text-decoration:none;cursor:pointer}
+main{width:min(1050px,92%);margin:35px auto}
+.profile{display:grid;grid-template-columns:340px 1fr;gap:24px}
+.panel{background:#15101f;border:1px solid #352047;border-radius:18px;padding:22px}
+.viewer{text-align:center}
+canvas{width:100%;max-width:320px;height:auto}
+h1{font-size:36px;color:#d79aff}
+h2{color:#d18aff}
+.muted{color:#a99bb8;line-height:1.8}
+.tag{display:inline-block;background:#42215d;color:#e6c6ff;border-radius:20px;padding:7px 13px;margin:5px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.stat{background:#21172d;border:1px solid #39264e;border-radius:12px;padding:16px;text-align:center}
+.stat strong{display:block;color:#d58cff;font-size:25px;margin-bottom:7px}
+.modes{display:flex;gap:9px;flex-wrap:wrap}
+.mode{background:#241a30;border:1px solid #422957;border-radius:9px;padding:10px}
+.note{font-size:12px;color:#c9a9dc;margin-top:20px}
+footer{text-align:center;color:#82738f;padding:30px}
+@media(max-width:720px){.profile{grid-template-columns:1fr}h1{font-size:29px}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="index.html">mdPVP</a>
+<div>
+<a href="index.html" data-fa="خانه" data-en="Home">Home</a>
+<button id="lang">FA</button>
+</div>
+</header>
+
+<main>
+<div class="profile">
+
+<section class="panel viewer">
+<h2 data-fa="اسکین بازیکن" data-en="Player Skin">Player Skin</h2>
+<canvas id="skinCanvas"></canvas>
+<p id="status" class="muted">Loading skin...</p>
+<p class="muted" data-fa="برای چرخاندن اسکین آن را حرکت بده."
+data-en="Drag to rotate the skin.">Drag to rotate the skin.</p>
+</section>
+
+<section class="panel">
+<span class="tag">DEMO PROFILE</span>
+<h1>Celestial</h1>
+<span class="tag">Master</span>
+<span class="tag">Crystal PvP</span>
+
+<p class="muted"
+data-fa="بازیکن نمونه Minecraft با تمرکز بر Crystal PvP."
+data-en="A demo Minecraft player focused on Crystal PvP.">
+A demo Minecraft player focused on Crystal PvP.
+</p>
+
+<div class="stats">
+<div class="stat"><strong>2640</strong><span data-fa="امتیاز" data-en="ELO Rating">ELO Rating</span></div>
+<div class="stat"><strong>#2</strong><span data-fa="رتبه نمونه" data-en="Demo Rank">Demo Rank</span></div>
+<div class="stat"><strong>108</strong><span data-fa="برد نمونه" data-en="Demo Wins">Demo Wins</span></div>
+<div class="stat"><strong>82%</strong><span data-fa="نرخ برد نمونه" data-en="Demo Win Rate">Demo Win Rate</span></div>
+</div>
+
+<h2 data-fa="حالت‌های بازی" data-en="Game Modes">Game Modes</h2>
+<div class="modes">
+<span class="mode">Crystal PvP</span>
+<span class="mode">Sword PvP</span>
+<span class="mode">UHC</span>
+</div>
+
+<h2 data-fa="کلیپ‌های آخر" data-en="Latest Clips">Latest Clips</h2>
+<p class="muted" data-fa="هنوز کلیپی اضافه نشده است."
+data-en="No clips have been added yet.">No clips have been added yet.</p>
+
+<p class="note"
+data-fa="این اطلاعات نمونه و تأییدنشده هستند."
+data-en="This is sample, unverified profile information.">
+This is sample, unverified profile information.
+</p>
+</section>
+
+</div>
+</main>
+
+<footer>mdPVP © 2026</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js"></script>
+<script>
+const minecraftUsername = "Celestial";
+const status = document.getElementById("status");
+
+try {
+const viewer = new skinview3d.SkinViewer({
+canvas: document.getElementById("skinCanvas"),
+width: 320,
+height: 400,
+background: 0x15101f
+});
+viewer.controls.enableRotate = true;
+viewer.controls.enableZoom = false;
+viewer.autoRotate = true;
+
+viewer.loadSkin("https://mc-heads.net/skin/" + encodeURIComponent(minecraftUsername))
+.then(()=>status.textContent="Skin loaded!")
+.catch(()=>status.textContent="Skin not found. Check the Minecraft username.");
+} catch(e) {
+status.textContent="Skin viewer could not load.";
+}
+
+let lang="en";
+document.getElementById("lang").onclick=()=>{
+lang=lang==="en"?"fa":"en";
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="fa"?"rtl":"ltr";
+document.querySelectorAll("[data-en][data-fa]").forEach(el=>{
+el.textContent=el.getAttribute("data-"+lang);
+});
+document.getElementById("lang").textContent=lang==="en"?"FA":"EN";
+};
+</script>
+</body>
+</html>
